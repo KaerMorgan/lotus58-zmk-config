@@ -18,7 +18,6 @@
         game_layer_disable_combo {
             bindings = <&to 0>;
             key-positions = <55 56>;
-            layers = <7>;
         };
     };
 
@@ -81,6 +80,13 @@
             bindings = <&macro_param_1to1 &kp MACRO_PLACEHOLDER &macro_param_2to1 &kp MACRO_PLACEHOLDER>;
             label = "LEADER_KEY_MACRO";
         };
+
+        line_select: line_select {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp HOME &kp LS(END)>;
+            label = "LINE_SELECT";
+        };
     };
 
     keymap {
@@ -88,95 +94,58 @@
 
         main_layer {
             bindings = <
-&kp ESC       &none  &none  &kp ESC           &none                              &none                                           &none  &none      &kp MINUS  &none    &none     &none
-&kp GRAVE     &kp Q  &kp W  &kp E             &kp R                              &kp T                                           &kp Y  &kp U      &kp I      &kp O    &kp P     &kp EQUAL
-&kp TAB       &kp A  &kp S  &kp D             &kp F                              &kp G      &none             &none              &kp H  &kp J      &kp K      &kp L    &kp SEMI  &kp SQT
-&lang_switch  &kp Z  &kp X  &kp C             &kp V                              &kp B      &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp N  &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp BACKSLASH
-                            &kp LEFT_CONTROL  &sticky_tap LEFT_SHIFT LEFT_SHIFT  &lt 1 DEL  &kp BACKSPACE     &kp SPACE          &mo 2  &kp ENTER  &kp LALT
+&kp ESC    &kp N1  &kp N2  &kp N3     &kp N4    &kp N5                                     &kp N6        &kp N7    &kp N8           &kp N9   &kp N0    &kp GRAVE
+&kp TAB    &kp Q   &kp W   &kp E      &kp R     &kp T                                      &kp Y         &kp U     &kp I            &kp O    &kp P     &kp LBKT
+&kp LSHFT  &kp A   &kp S   &kp D      &kp F     &kp G            &none         &none       &kp H         &kp J     &kp K            &kp L    &kp SEMI  &mt RSHFT SQT
+&kp LCTRL  &kp Z   &kp X   &kp C      &kp V     &kp B            &line_select  &kp C_MUTE  &kp N         &kp M     &kp COMMA        &kp DOT  &kp FSLH  &mt RCTRL RBKT
+                           &kp LCTRL  &kp LALT  &lt 1 BACKSPACE  &kp SPACE     &kp RET     &lt 2 DELETE  &kp LGUI  &kp PRINTSCREEN
             >;
 
             label = "Main";
+            sensor-bindings =
+                <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>,
+                <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
-        num_layer {
+        navigation {
             bindings = <
-&trans                 &trans      &trans      &trans      &trans      &trans                         &trans      &trans      &trans      &trans      &trans      &trans
-&plus_minus_mod_morph  &kp N6      &kp N7      &kp N8      &kp N9      &kp N0                         &kp F6      &kp F7      &kp F8      &kp F9      &kp F10     &kp F11
-&mul_div_mod_morph     &kp N1      &kp N2      &kp N3      &kp N4      &kp N5      &trans     &trans  &kp F1      &kp F2      &kp F3      &kp F4      &kp F5      &kp F12
-&kp KP_DOT             &kp LS(N1)  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)  &kp ENTER  &none   &kp LS(N6)  &kp LS(N7)  &kp LS(N8)  &kp LS(N9)  &kp LS(N0)  &none
-                                               &trans      &trans      &trans      &trans     &trans  &trans      &trans      &trans
+&trans  &trans         &trans            &trans          &trans                &trans                                     &trans         &trans                 &trans           &trans             &trans            &trans
+&trans  &trans         &kp HOME          &kp UP          &kp END               &kp PG_UP                                  &trans         &trans                 &trans           &trans             &trans            &trans
+&trans  &trans         &kp LEFT          &kp DOWN        &kp RIGHT             &kp PG_DN  &none         &none             &trans         &trans                 &trans           &trans             &trans            &trans
+&trans  &kp LESS_THAN  &kp LEFT_BRACKET  &kp LEFT_BRACE  &kp LEFT_PARENTHESIS  &kp SLASH  &line_select  &kp C_PLAY_PAUSE  &kp BACKSLASH  &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp GREATER_THAN  &trans
+                                         &trans          &mt LEFT_ALT ENTER    &trans     &trans        &trans            &lt 3 DELETE   &trans                 &trans
             >;
 
-            label = "Num";
+            label = "nav";
+            sensor-bindings =
+                <&inc_dec_kp (LS(RIGHT_ARROW)) LS(LEFT_ARROW)>,
+                <&inc_dec_kp (LC(TAB)) LC(LS(TAB))>;
         };
 
-        motion_layer {
+        symbols {
             bindings = <
-&trans  &trans         &trans         &trans         &trans         &trans                                                  &trans  &trans    &trans         &trans       &trans     &trans
-&trans  &kp LS(LC(Z))  &kp LS(LC(X))  &kp LS(LC(C))  &kp LS(LC(V))  &none                                                   &none   &kp HOME  &kp PAGE_DOWN  &kp PAGE_UP  &kp END    &none
-&trans  &none          &mo 5          &mo 4          &mo 3          &none                   &none              &none        &none   &kp LEFT  &kp DOWN       &kp UP       &kp RIGHT  &none
-&trans  &kp LC(Z)      &kp LC(X)      &kp LC(C)      &kp LC(V)      &motion_mod_brightness  &kp C_AL_LOCK      &kp C_SLEEP  &none   &kp H     &kp J          &kp K        &kp L      &none
-                                      &trans         &trans         &lt 1 LC(DELETE)        &kp LC(BACKSPACE)  &trans       &trans  &trans    &trans
+&trans  &trans         &trans            &trans          &trans                &trans                                              &trans         &trans                 &trans           &trans             &trans            &trans
+&trans  &trans         &trans            &trans          &trans                &trans                                              &trans         &trans                 &trans           &trans             &trans            &trans
+&trans  &kp PLUS       &kp UNDERSCORE    &kp EQUAL       &kp MINUS             &trans              &none              &none        &trans         &kp AMPS               &kp PIPE         &kp QUESTION       &kp COLON         &trans
+&trans  &kp LESS_THAN  &kp LEFT_BRACKET  &kp LEFT_BRACE  &kp LEFT_PARENTHESIS  &kp SLASH           &kp C_AL_LOCK      &kp C_SLEEP  &kp BACKSLASH  &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp GREATER_THAN  &trans
+                                         &trans          &trans                &lt (1) LC(DELETE)  &kp LC(BACKSPACE)  &trans       &trans         &trans                 &trans
             >;
 
-            label = "Motion";
+            label = "sym";
+            sensor-bindings =
+                <&inc_dec_kp (LS(DOWN_ARROW)) LS(UP_ARROW)>,
+                <&inc_dec_kp C_NEXT C_PREV>;
         };
 
-        cli_layer {
-            label = "CLI";
+        adjust {
+            label = "adj";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                  &trans                                &trans                             &leader_key_macro LC(S) X      &trans                             &trans                              &trans
-&trans  &none   &none   &none   &none   &none                   &leader_key_macro LC(S) LS(SQT)       &kp N0                             &kp LC(E)                      &kp LC(Y)                          &kp LS(DLLR)                        &leader_key_macro LC(S) LS(N5)
-&trans  &none   &none   &none   &none   &none   &none   &none   &leader_key_macro LC(S) Z             &kp LC(H)                          &kp LC(J)                      &kp LC(K)                          &kp LC(L)                           &leader_key_macro G T
-&trans  &none   &none   &none   &none   &none   &none   &none   &leader_key_macro LC(S) LEFT_BRACKET  &leader_key_macro LC(W) LS(COMMA)  &leader_key_macro LC(W) MINUS  &leader_key_macro LC(W) LS(EQUAL)  &leader_key_macro LC(W) LS(PERIOD)  &leader_key_macro G LS(T)
-                        &trans  &trans  &trans  &trans  &trans  &trans                                &trans                             &trans
+&kp F1        &kp F2  &kp F3  &kp F4      &kp F5  &kp F6                    &kp F7        &kp F8        &kp F9        &kp F10       &kp F11     &kp F12
+&trans        &trans  &trans  &trans      &trans  &trans                    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_CLR  &bt BT_CLR_ALL
+&kp CAPSLOCK  &trans  &trans  &kp LA(F4)  &trans  &trans  &trans   &trans   &out OUT_BLE  &trans        &trans        &trans        &trans      &bootloader
+&trans        &trans  &trans  &trans      &trans  &trans  &kp F13  &kp F14  &out OUT_USB  &trans        &trans        &trans        &trans      &studio_unlock
+                              &trans      &trans  &trans  &trans   &trans   &trans        &trans        &trans
             >;
-        };
-
-        windows_layer {
-            label = "Win";
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                  &trans             &trans                  &kp LA(F4)                  &trans                       &trans                   &trans
-&trans  &none   &none   &none   &none   &none                   &kp LG(PAGE_DOWN)  &kp LG(LEFT_ARROW)      &kp LG(DOWN_ARROW)          &kp LG(UP_ARROW)             &kp LG(RIGHT_ARROW)      &kp LG(PAGE_UP)
-&trans  &none   &none   &none   &none   &none   &none   &none   &kp LA(TAB)        &kp LA(LG(LEFT_ARROW))  &kp LG(LS(LEFT_ARROW))      &kp LG(LS(RIGHT_ARROW))      &kp LA(LG(RIGHT_ARROW))  &kp LC(TAB)
-&trans  &none   &none   &none   &none   &none   &none   &none   &kp LS(LA(TAB))    &kp LA(LC(LEFT_ARROW))  &kp LA(LC(LS(LEFT_ARROW)))  &kp LA(LC(LS(RIGHT_ARROW)))  &kp LA(LC(RIGHT_ARROW))  &kp LC(LS(TAB))
-                        &trans  &trans  &trans  &trans  &trans  &trans             &trans                  &trans
-            >;
-        };
-
-        media_layer {
-            label = "Media";
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                  &trans           &trans        &trans            &trans            &trans        &trans
-&trans  &none   &none   &none   &none   &none                   &kp LC(F5)       &kp C_PREV    &kp C_PLAY_PAUSE  &kp C_PLAY_PAUSE  &kp C_NEXT    &kp F12
-&trans  &none   &none   &none   &none   &none   &none   &none   &kp PRINTSCREEN  &kp C_VOL_DN  &kp K_MUTE        &kp K_MUTE        &kp C_VOL_UP  &kp LC(TAB)
-&trans  &none   &none   &none   &none   &none   &none   &none   &kp LG(RETURN)   &kp LC(T)     &kp LC(LS(T))     &kp F5            &kp LC(W)     &kp LC(LS(TAB))
-                        &trans  &trans  &trans  &trans  &trans  &trans           &trans        &trans
-            >;
-        };
-
-        misc_layer {
-            bindings = <
-&to 0      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                                &none            &kp KP_N7  &kp KP_N8  &kp KP_N9   &kp KP_PLUS   &none
-&kp TAB    &out OUT_BLE  &out OUT_USB  &sys_reset    &bootloader   &kp SCROLLLOCK                              &kp KP_NUMLOCK   &kp KP_N4  &kp KP_N5  &kp KP_N6   &kp KP_PLUS   &kp KP_DOT
-&kp CAPS   &none         &none         &none         &none         &kp SYSREQ       &none      &none           &kp KP_DIVIDE    &kp KP_N1  &kp KP_N2  &kp KP_N3   &kp KP_ENTER  &kp ENTER
-&kp LSHFT  &none         &none         &none         &none         &kp PAUSE_BREAK  &to 7      &studio_unlock  &kp KP_MULTIPLY  &kp KP_N0  &kp KP_N0  &kp KP_DOT  &kp KP_ENTER  &kp RSHFT
-                                       &kp LCTRL     &kp LGUI      &kp LALT         &kp SPACE  &kp SPACE       &kp RALT         &kp RGUI   &kp RCTRL
-            >;
-
-            label = "Misc";
-        };
-
-        game_layer {
-            bindings = <
-&kp ESC    &kp N1  &kp N2  &kp N3     &kp N4    &kp N5                          &kp N6    &kp N7    &kp N8     &kp N9   &kp N0    &kp MINUS
-&kp TAB    &kp Q   &kp W   &kp E      &kp R     &kp T                           &kp Y     &kp U     &kp I      &kp O    &kp P     &kp EQUAL
-&kp CAPS   &kp A   &kp S   &kp D      &kp F     &kp G     &none      &none      &kp H     &kp J     &kp K      &kp L    &kp SEMI  &kp SQT
-&kp LSHFT  &kp Z   &kp X   &kp C      &kp V     &kp B     &kp LBKT   &kp RBKT   &kp N     &kp M     &kp COMMA  &kp DOT  &kp FSLH  &kp BSLH
-                           &kp LCTRL  &kp LGUI  &kp LALT  &kp SPACE  &kp SPACE  &kp RALT  &kp RGUI  &kp RCTRL
-            >;
-
-            label = "Game";
         };
     };
 
