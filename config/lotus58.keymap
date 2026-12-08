@@ -124,11 +124,11 @@
 
         symbols {
             bindings = <
-&trans  &trans         &trans            &trans          &trans                &trans                                              &trans         &trans                 &trans           &trans             &trans            &trans
-&trans  &trans         &trans            &trans          &trans                &trans                                              &trans         &trans                 &trans           &trans             &trans            &trans
-&trans  &kp PLUS       &kp UNDERSCORE    &kp EQUAL       &kp MINUS             &trans              &none              &none        &trans         &kp AMPS               &kp PIPE         &kp QUESTION       &kp COLON         &trans
-&trans  &kp LESS_THAN  &kp LEFT_BRACKET  &kp LEFT_BRACE  &kp LEFT_PARENTHESIS  &kp SLASH           &kp C_AL_LOCK      &kp C_SLEEP  &kp BACKSLASH  &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp GREATER_THAN  &trans
-                                         &trans          &trans                &lt (1) LC(DELETE)  &kp LC(BACKSPACE)  &trans       &trans         &trans                 &trans
+&trans  &trans         &trans            &trans          &trans                &trans                                           &trans         &trans                 &trans           &trans             &trans            &trans
+&trans  &trans         &trans            &trans          &trans                &trans                                           &trans         &trans                 &trans           &trans             &trans            &trans
+&trans  &kp PLUS       &kp UNDERSCORE    &kp EQUAL       &kp MINUS             &trans              &none              &none     &trans         &kp AMPS               &kp PIPE         &kp QUESTION       &kp COLON         &trans
+&trans  &kp LESS_THAN  &kp LEFT_BRACKET  &kp LEFT_BRACE  &kp LEFT_PARENTHESIS  &kp SLASH           &line_select       &kp C_PP  &kp BACKSLASH  &kp RIGHT_PARENTHESIS  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp GREATER_THAN  &trans
+                                         &trans          &trans                &lt (1) LC(DELETE)  &kp LC(BACKSPACE)  &trans    &trans         &trans                 &trans
             >;
 
             label = "sym";
