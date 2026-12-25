@@ -103,8 +103,8 @@
 
             label = "Main";
             sensor-bindings =
-                <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>,
-                <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
+                <&inc_dec_kp LEFT_ARROW RIGHT_ARROW>,
+                <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
         };
 
         navigation {
@@ -118,8 +118,8 @@
 
             label = "nav";
             sensor-bindings =
-                <&inc_dec_kp (LS(RIGHT_ARROW)) LS(LEFT_ARROW)>,
-                <&inc_dec_kp (LC(TAB)) LC(LS(TAB))>;
+                <&inc_dec_kp (LS(LEFT_ARROW)) LS(RIGHT_ARROW)>,
+                <&inc_dec_kp (LC(LS(TAB))) LC(TAB)>;
         };
 
         symbols {
@@ -133,8 +133,8 @@
 
             label = "sym";
             sensor-bindings =
-                <&inc_dec_kp (LS(DOWN_ARROW)) LS(UP_ARROW)>,
-                <&inc_dec_kp C_NEXT C_PREV>;
+                <&inc_dec_kp (LS(UP_ARROW)) LS(DOWN_ARROW)>,
+                <&inc_dec_kp C_PREVIOUS C_NEXT>;
         };
 
         adjust {
